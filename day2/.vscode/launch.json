@@ -6,11 +6,20 @@
       "request": "launch",
       "name": "Debug",
       "cargo": {
-        "args": ["build"],
-        "filter": { "kind": "bin" }
+        "args": [
+          "build"
+        ],
+        "filter": {
+          "kind": "bin"
+        }
       },
       "cwd": "${workspaceFolder}",
-      "sourceLanguages": ["rust"]
+      "sourceLanguages": [
+        "rust"
+      ],
+      "initCommands": [
+        "type summary add --no-value --python-script \"return repr(chr(valobj.GetValueAsUnsigned()))\" char32_t char"
+      ]
     }
   ]
 }

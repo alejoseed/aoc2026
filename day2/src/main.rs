@@ -1,4 +1,4 @@
-use std::{collections::HashMap, fs, hash::Hash};
+use std::{collections::HashMap, fs, hash::Hash, println};
 
 fn part_1(distances: &HashMap<char, HashMap<char, i32>>, input: &String) -> i32 {
     let mut travel_distance: i32 = 0;
@@ -12,27 +12,25 @@ fn part_1(distances: &HashMap<char, HashMap<char, i32>>, input: &String) -> i32 
     travel_distance
 }
 
-fn part_2(pattern: &Vec<char>, distances: &HashMap<char, HashMap<char, i32>>, input: &String) -> i32 {
-    let mut counter = input.chars().into_iter().fold(HashMap::new(), |mut acc, c| {
+fn part_2(distances: &HashMap<char, HashMap<char, i32>>, input: &String) -> i32 {
+    let counter = input.chars().into_iter().fold(HashMap::new(), |mut acc, c| {
         *acc.entry(c).or_insert(0) += 1;
         acc
     });
     
-    let mut new_string: Vec<char> = vec!['r'];
+    let mut new_string: Vec<char> = vec![];
+    let order = vec!['r', 'v', 'b', 'g', 'y', 'o'];
 
-    for c in pattern {
-        loop {
-            if !counter.contains_key(c) || counter[&c] == 0 {
-                break;
-            }
-            else if counter[&c] > 0 {
-                new_string.push(*c);
-                *counter.entry(*c).or_insert(0) -= 1
-            }
+    for c in order {
+        let len = counter.get(&c).copied().unwrap_or(0);
+
+        for _ in 0..len {
+            new_string.push(c);
         }
-    } 
-    
-    0
+    }
+
+    let result = part_1(distances, &new_string.into_iter().collect());
+    result
 }
 
 fn get_distances(pattern: &Vec<char>) -> HashMap<char, HashMap<char, i32>> {
@@ -61,9 +59,8 @@ fn main() {
 
     let distances = get_distances(&pattern);
     let part_one = part_1(&distances, &input);
-    // let part_two = part_2(&pattern, &distances, &input);
+    let part_two = part_2(&distances, &input);
 
-    println!("{}", part_one);
-    // println!("{}", part_two);
-
+    println!("part one: {}", part_one);
+    println!("part two: {}", part_two);
 }
